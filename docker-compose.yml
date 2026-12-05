@@ -26,7 +26,7 @@ services:
   # Celery broker. AOF persistence, noeviction. A lost task here means a
   # payment webhook goes unprocessed, so this instance never evicts.
   redis-broker:
-    image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     command: >
       redis-server --appendonly yes --maxmemory-policy noeviction
       --save 60 1000
@@ -44,7 +44,7 @@ services:
   # this instance. Separate process so cache pressure cannot starve the
   # broker (rule 23).
   redis-runtime:
-    image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
     ports:
       - "127.0.0.1:6380:6379"
